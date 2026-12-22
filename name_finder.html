@@ -7,8 +7,12 @@
 <!--
   Script Identity
   Name:    name_finder.html
-  Version: v3.5
-  Date:    2026-11-23
+  Version: v3.6
+  Date:    2026-12-22
+  v3.6:    The Advanced button now shows at every level, next to Basics, so first-time
+           users on a phone see both (Steve). The "Tap Advanced above" hint in Basics
+           shows too. At level 1 the look-up buttons are still hidden, so Advanced
+           question 1 starts with a "Show the look-up buttons" link that goes to level 2.
   v3.5:    Multi-unit buildings (level 3): "Paste the whole USPhoneBook page" -- select all,
            copy, paste; the Finder keeps only the people living at this building now and
            lists every apartment with a name chosen (one person; two sharing a last name
@@ -217,7 +221,7 @@ body.new2 .mode.need2, body.new3 .mode.need3{outline:3px solid var(--accent)}
     <div class="help-title">How to use</div>
     <div class="modes" role="tablist">
       <button type="button" class="mode" data-mode="basics" role="tab" aria-selected="false" aria-expanded="false">Basics</button>
-      <button type="button" class="mode need2" data-mode="advanced" role="tab" aria-selected="false" aria-expanded="false">Advanced</button>
+      <button type="button" class="mode" data-mode="advanced" role="tab" aria-selected="false" aria-expanded="false">Advanced</button>
     </div>
 
     <div class="helpsec" id="help-basics" hidden>
@@ -248,7 +252,7 @@ body.new2 .mode.need2, body.new3 .mode.need3{outline:3px solid var(--accent)}
       </ul>
       <p class="help-h">Need help?</p>
       <p class="contactLine"></p>
-      <p class="hint need2">Want to find a real name for a blue card<span class="need3">, or help with apartments</span>? Tap <b>Advanced</b> above.</p>
+      <p class="hint">Want to find a real name for a blue card<span class="need3">, or help with apartments</span>? Tap <b>Advanced</b> above.</p>
       <p class="hint only1">When you're comfortable, look at the bottom of the page. The tool can do more.</p>
       <button type="button" class="linkbtn hidehelp">Hide help</button>
     </div>
@@ -258,6 +262,7 @@ body.new2 .mode.need2, body.new3 .mode.need3{outline:3px solid var(--accent)}
       <p class="hint">Tap a question to see the steps.</p>
 
       <details class="topic" id="t-name"><summary>1. The card is <b>blue</b>. How do I find a real name?</summary>
+        <p class="hint only1">First, turn this on: <button type="button" class="linkbtn" id="showLookupBtn">Show the look-up buttons</button></p>
         <ol>
           <li>On the blue card, tap <b>USPhoneBook</b>. A new page opens with the address already filled in.</li>
           <li>That page lists people who live there now <b>and</b> people who moved away. To see only the people living there now:
@@ -389,7 +394,7 @@ body.new2 .mode.need2, body.new3 .mode.need3{outline:3px solid var(--accent)}
     Names come from county tax records, which show who owns a property. Sources: Fond du Lac County GIS,
     Dodge County Open Data, and the State of Wisconsin parcel map (house ZIP codes in Fond du Lac County).
     Homes with no tax record of their own are checked against the county address lists.
-    Version 3.5, Nov 2026.
+    Version 3.6, Dec 2026.
   </footer>
 </main>
 
@@ -889,8 +894,7 @@ const LEVELS = {
       teaser:"Wish this tool could also find a real name when it says “Current Resident”?",
       added:["<b>Look up residents</b> on blue cards, to find who lives there now",
              "<b>Town</b> and <b>ZIP</b> boxes, for streets found in more than one town",
-             "<b>Clear boxes</b> button",
-             "<b>Advanced</b> help, next to Basics at the top"]},
+             "<b>Clear boxes</b> button"]},
   3: {name:"Full",
       teaser:"Wish this tool could do a whole list at once, handle apartment buildings, and make a spreadsheet?",
       added:["<b>Apartment or other multi-unit building</b> checkbox",
@@ -1315,6 +1319,7 @@ function myDevice(){
   }catch(e){}
 })();
 $("levelUpBtn").addEventListener("click", () => setLevel(level + 1, "up"));
+$("showLookupBtn").addEventListener("click", () => setLevel(2, "up"));
 ["levelDownBtn", "levelDownBtn3"].forEach(id => $(id).addEventListener("click", () => setLevel(level - 1, "down")));
 $("form").addEventListener("submit", runForm);
 $("goList").addEventListener("click", runList);
